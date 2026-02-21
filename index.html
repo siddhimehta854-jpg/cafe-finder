@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cafe Finder</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Cafe Finder</h1>
+  </header>
+  <main>
+    <aside id="sidebar">
+      <div id="controls">
+        <label>Radius (meters): <input id="radius" type="number" value="1000" min="100" step="100"></label>
+        <button id="findBtn">Find Cafes</button>
+      </div>
+      <ul id="list"></ul>
+    </aside>
+    <section id="map"></section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
