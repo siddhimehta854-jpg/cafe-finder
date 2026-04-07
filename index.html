@@ -8,16 +8,75 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="intro" aria-hidden="false">
+      <div class="intro-inner">
+      <!-- Animated SVG illustration replaces emojis -->
+      <svg id="introSvg" width="420" height="180" viewBox="0 0 420 180" role="img" aria-label="Animated food illustration">
+        <defs>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feBlend in="SourceGraphic" in2="b" mode="normal"/>
+          </filter>
+        </defs>
+        <!-- Donut -->
+        <g class="item donut" transform="translate(70,90)">
+          <circle class="donut-ring" cx="0" cy="0" r="34"/>
+          <circle class="donut-hole" cx="0" cy="0" r="14"/>
+        </g>
+        <!-- Coffee cup -->
+        <g class="item cup" transform="translate(210,86)">
+          <rect class="cup-body" x="-34" y="-28" width="68" height="42" rx="10" ry="10"/>
+          <path class="cup-handle" d="M34 -12 a14 14 0 1 1 0 24" fill="none" stroke-width="4" stroke-linecap="round"/>
+          <g class="steam">
+            <path class="steam-line s1" d="M -12 -36 c -6 -12 6 -24 8 -12" fill="none" stroke-width="2" stroke-linecap="round"/>
+            <path class="steam-line s2" d="M 0 -36 c -4 -10 4 -20 6 -10" fill="none" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </g>
+        <!-- Croissant -->
+        <g class="item croissant" transform="translate(340,78) rotate(-8)">
+          <path class="croissant-body" d="M -40 8 q 18 -36 76 -10 q -18 30 -76 10"/>
+        </g>
+      </svg>
+      <h2>Welcome to Cafe Finder</h2>
+      <p>Discover your next favourite spot — tasty, local, and near you.</p>
+    </div>
+    <button id="introEnter" aria-label="Enter site">Enter Site</button>
+  </div>
   <header>
     <h1>Cafe Finder</h1>
   </header>
   <main>
     <aside id="sidebar">
       <div id="controls">
-        <label>Radius (meters): <input id="radius" type="number" value="1000" min="100" step="100"></label>
-        <button id="findBtn">Find Cafes</button>
+        <div class="row">
+          <input id="addrInput" placeholder="Search address or place" />
+          <button id="geocodeBtn">Search</button>
+        </div>
+        <div class="row">
+          <label>Radius (meters): <input id="radius" type="number" value="1000" min="100" step="100"></label>
+          <label>Diet filter: 
+            <select id="dietFilter">
+              <option value="all">All</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="nonveg">Non-vegetarian</option>
+              <option value="unknown">Unknown</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <button id="findBtn">Find Cafes (near current location)</button>
+        </div>
       </div>
       <ul id="list"></ul>
+      <div id="details"></div>
+      <div id="legend">
+        <strong>Legend</strong>
+        <div><span class="dot vegan"></span>Vegan</div>
+        <div><span class="dot vegetarian"></span>Vegetarian</div>
+        <div><span class="dot nonveg"></span>Non-vegetarian</div>
+        <div><span class="dot unknown"></span>Unknown</div>
+      </div>
     </aside>
     <section id="map"></section>
   </main>
